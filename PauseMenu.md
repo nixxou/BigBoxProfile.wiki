@@ -59,3 +59,27 @@ Let's start with the basics with a simple PauseMenu html page :
 	</body>
 </html>
 ```
+
+
+```
+<script id="reset" type="text/plain">{{reset}}</script>
+<script id="exit" type="text/plain">{{exit}}</script>
+```
+We will see later how to configure BigBoxProfile to replace {{reset}} and {{exit}} by their AHK code. So, for now, remember than those two string will be replaced by ahk code.
+
+
+```
+<input type="button" onclick="execAhkAndClose(b64EncodeUnicode(resetAHK));" value="Reset Game">
+<input type="button" onclick="execAhkAndClose(b64EncodeUnicode(exitAHK));" value="Exit Game">
+<input type="button" onclick="demoListDir()" value="List Files in C">
+```
+We have three buttons : Reset Game, Exit Game, List Files in C
+The first two, close the pause menu and execute an ahk code. For exemple, to reset game maybe use F3 ?
+The third one is different, it will not close the pause menu, but it will get a value from ahk code and write it on the html file.
+
+
+execAhkAndClose(b64EncodeUnicode(resetAHK));
+
+
+
+
