@@ -113,3 +113,9 @@ Now, let's check the third button. A common usecase with that is for exemple to 
 ```
 
 Ajax GET call on ahk.get? will execute code, the return value is always contained in the ahk variable "returnvalue"
+
+Now, let's see the configuration of the module in BigBoxProfile :
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/2bdf23f0-f671-498f-8f0d-c5425cce97b6)
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/204a9415-9535-4c1b-a01c-e8b3b6d21f5f)
+
+
