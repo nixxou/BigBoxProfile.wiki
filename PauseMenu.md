@@ -116,6 +116,30 @@ Ajax GET call on ahk.get? will execute code, the return value is always containe
 
 Now, let's see the configuration of the module in BigBoxProfile :
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/2bdf23f0-f671-498f-8f0d-c5425cce97b6)
+
+So, my pause menu is binded to my Z key. On the right you can see i have two "variables" {{reset}} and {{exit}}. Those two will be search & replace inside the html code prior to display.
+
+If you click on manage variable, you get that :
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/204a9415-9535-4c1b-a01c-e8b3b6d21f5f)
+
+So here, you create variables and you configure by what they will be replace
+Here, i want to always match, so i use (.+) on the command line, and i directly set the value in the Replace With.
+
+But you can imagine more complex stuff.
+For exemple, if i make a {{StartupExe}} with cmdline as source, (.*?)(?:[\\/])?([^\\/]+)(\.exe)(.*) as regex and \2\3 in ReplaceWith.
+In my html code {{StartupExe}} will be replaced by the executable name of my emulator.
+
+Instead of command line as source, a frequent use case is to use arg. Typically, you want to have other modules to add dummy arguments, like for exemple --lightgun if your lightgun is plugged and have a variable that show something different if the lightgun is on or off.
+
+I advise you to first try and test the helloworld and experiment on it.
+
+If something went wrong, you can : 
+- check the "show dev tools" checkbox. Now the dev tools will probably popup under your pose menu, so you have to alt tab to it and Win+Left to move it to an other screen.
+- right click on the pause menu and show source
+- check the "Execute AHK from Autohotkey.exe" checkbox, add a MsgBox on your ahk code, execute it and when the popup show, go into %tmp% folder and look for a recent ahk file, copy the content and check if the code is working.
+
+
+
+
 
 
