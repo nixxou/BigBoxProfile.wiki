@@ -1,7 +1,9 @@
 Let's start with the basics with a simple PauseMenu html page : 
 [helloworld.zip](https://github.com/nixxou/BigBoxProfile/files/13355448/helloworld.zip)
 
-`<!DOCTYPE html>
+`
+
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		<script id="reset" type="text/plain">{{reset}}</script>
