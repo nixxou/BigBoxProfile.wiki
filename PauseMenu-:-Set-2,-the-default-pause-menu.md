@@ -89,4 +89,142 @@ Here an exemple :
 }</script>
 ```
 
+Then you have this part : 
+```
+    <div style="text-align:center;">
+      <img style="max-width:25vw;" id="clearlogo" src="clearlogo.png">
+      <h1 id="gametitle" style="text-align:center;font-size: 4vw;font-family: Audiowide;color:white;-webkit-text-stroke: 2px #000;padding-bottom:3vw;">DumyMenu</h1>
+      <div id="menu">
+        <ul class="threeD-button-set">
+          <li>
+            <a tabindex="0" type="button" href="javascript:testAhk();" class="button">Option 1</a>
+          </li>
+          <li>
+            <a tabindex="-1" type="button" href="javascript:createSubmenu();" class="button">Option 2</a>
+          </li>
+          <li>
+            <a tabindex="-1" type="button" href="javascript:void(0);" class="button">Option 3</a>
+          </li>
+        </ul>
+      </div>
+```
+Don't mind it, it's a demo menu, but it will be replaced in the javascript code bellow.
+
+Then you will find this : 
+```
+	//Create Menu
+    const submenu = document.createElement('ul');
+    submenu.classList.add('threeD-button-set'); // Ajoute une classe au sous-menu
+    // Crée trois nouveaux éléments li pour le sous-menu
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.setAttribute('tabindex', '-1');
+    a.setAttribute('type', 'button');
+    a.setAttribute('href', 'javascript:execAhkAndClose("");');
+    a.textContent = 'Resume Game';
+    a.classList.add('button'); // Ajoute une classe au lien
+    li.appendChild(a);
+    submenu.appendChild(li);
+    if (haveManual) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:openPDFViewer(\'../manual.pdf\');');
+      a.textContent = 'View Manual';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }
+    var loadStateAHK = document.getElementById("loadState").innerHTML;
+    if (loadStateAHK != "") {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:execAhkAndClose("'+ b64EncodeUnicode(loadStateAHK) + '");');
+      a.textContent = 'Load State';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }
+    var saveStateAHK = document.getElementById("saveState").innerHTML;
+    if (saveStateAHK != "") {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:execAhkAndClose("'+ b64EncodeUnicode(saveStateAHK) + '");');
+      a.textContent = 'Save State';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }
+    var swapDiscsAHK = document.getElementById("swapDiscs").innerHTML;
+    if (swapDiscsAHK != "") {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:execAhkAndClose("'+ b64EncodeUnicode(swapDiscsAHK) + '");');
+      a.textContent = 'Swap Discs';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }
+    var resetAHK = document.getElementById("reset").innerHTML;
+    if (resetAHK != "") {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:execAhkAndClose("'+ b64EncodeUnicode(resetAHK) + '");');
+      a.textContent = 'Reset';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }
+    var exitAHK = document.getElementById("exit").innerHTML;
+    if (exitAHK != "") {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:execAhkAndClose("'+ b64EncodeUnicode(exitAHK) + '");');
+      a.textContent = 'Exit';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }
+    const buttonSet = document.querySelector('#menu');
+    if (buttonSet) {
+      menuOriginal = buttonSet.innerHTML;
+      buttonSet.innerHTML = ''; // Supprime les éléments existants
+      buttonSet.appendChild(submenu); // Ajoute le sous-menu
+      const firstButton = buttonSet.querySelector('a');
+      //if (firstButton) {
+      //activate(firstButton);
+      // }
+    }
+```
+
+That's your menu. With the stuff you read on the "Pause Menu Step 1" wiki page, it should not be too hard to figure out how that works.
+
+Bellow that, you have a bunch of code to manage multiple things, like the keybinds, the gamepad, the pdf viewer ...
+
+I just need to highlight something here : 
+```
+	function execAhkAndClose(chaineEnBase64){
+		if(haveVolumeInfo){
+			window.open("ahk"+ volumevalue +":" + chaineEnBase64, '_blank');
+		}
+		else{
+			window.open("ahk:" + chaineEnBase64, '_blank');
+		}
+	}
+```
+So, previously, i told you that you can close the pause menu and run ahk code with a called to a new _blank page on ahk:<yourbase64code>
+But if you have selected something in the audio volume combo box in bigboxprofile, you can also pass ahk:<volume>:<yourbase64code>
+
+If you don't rewrite the whole default.html, and just alter the menu, you should not need to tamper with this, it works just fine. Left and Righ on your keyboard and gamepad alter the volume and once you select an action, it will pass the new volume value along the way.
 
