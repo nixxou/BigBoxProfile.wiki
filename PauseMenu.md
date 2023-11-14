@@ -1,10 +1,8 @@
 Let's start with the basics with a simple PauseMenu html page : 
 [helloworld.zip](https://github.com/nixxou/BigBoxProfile/files/13355448/helloworld.zip)
 
-`
-
-<!DOCTYPE html>
-<html lang="en">
+```
+<html>
 	<head>
 		<script id="reset" type="text/plain">{{reset}}</script>
 		<script id="exit" type="text/plain">{{exit}}</script>
@@ -16,8 +14,6 @@ Let's start with the basics with a simple PauseMenu html page :
 	if (document.getElementById("exit").innerHTML == "{{" + "exit" + "}}") document.getElementById("exit").innerHTML = "";
 	var resetAHK = document.getElementById("reset").innerHTML;
 	var exitAHK = document.getElementById("exit").innerHTML;
-	
-
 	
 	function b64EncodeUnicode(str) {
 		const uriEncoding = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
@@ -62,5 +58,4 @@ Let's start with the basics with a simple PauseMenu html page :
 	<div id="result"></div>
 	</body>
 </html>
-  
-  `
+```
