@@ -1,6 +1,10 @@
 Let's start with the basics with a simple PauseMenu html page : 
 [helloworld.zip](https://github.com/nixxou/BigBoxProfile/files/13355448/helloworld.zip)
 
+- Your html files must be stored in %appdata%\BigBoxProfile\html
+- The browser will not be able to fetch files outside this directory
+
+
 ```
 <html>
 	<head>
