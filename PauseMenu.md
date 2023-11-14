@@ -78,8 +78,38 @@ The first two, close the pause menu and execute an ahk code. For exemple, to res
 The third one is different, it will not close the pause menu, but it will get a value from ahk code and write it on the html file.
 
 
+So, let's start with that : 
 execAhkAndClose(b64EncodeUnicode(resetAHK));
+resetAHK contains the data inside {{reset}}
+It's encoded in base64
+and then send though a : window.open("ahk:" + chaineEnBase64, '_blank');
+Opening a blank http link to ahk: will close the pause menu and execute the code after the colon, the code must be encoded in base64.
 
+Now, let's check the third button. A common usecase with that is for exemple to check the list of savestates to display them.
+```
+	function send_ahk(code){
+		var chaineEnBase64 = b64EncodeUnicode(code);
+		var xhr = new XMLHttpRequest();
+		xhr.open('GET', 'ahk.get?' + chaineEnBase64, false);
+		xhr.send();
+		if (xhr.status === 200) {
+			return xhr.responseText;
+		} else {
+			return "";
+		}
+	}
 
+	function demoListDir(){
+		let ahkCode = `
+			result := ""
+			Loop, Files, C:\\*
+			{
+				result := result . A_LoopFileName . "\`n"
+			}
+			returnvalue := result
+		`
+		document.getElementById("result").innerHTML = send_ahk(ahkCode);
+	}
+```
 
-
+Ajax GET call on ahk.get? will execute code, the return value is always contained in the ahk variable "returnvalue"
