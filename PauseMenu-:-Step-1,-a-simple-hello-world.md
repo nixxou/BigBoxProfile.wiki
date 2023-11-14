@@ -126,7 +126,7 @@ So here, you create variables and you configure by what they will be replace
 Here, i want to always match, so i use (.+) on the command line, and i directly set the value in the Replace With.
 
 But you can imagine more complex stuff.
-For exemple, if i make a {{StartupExe}} with cmdline as source, (.*?)(?:[\\/])?([^\\/]+)(\.exe)(.*) as regex and \2\3 in ReplaceWith.
+For exemple, if i make a {{StartupExe}} with cmdline as source, ```(.*?)(?:[\\/])?([^\\/]+)(\.exe)(.*)``` as regex and \2\3 in ReplaceWith.
 In my html code {{StartupExe}} will be replaced by the executable name of my emulator.
 
 Instead of command line as source, a frequent use case is to use arg. Typically, you want to have other modules to add dummy arguments, like for exemple --lightgun if your lightgun is plugged and have a variable that show something different if the lightgun is on or off.
