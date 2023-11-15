@@ -72,3 +72,17 @@ After that, a changeDisposition module that switch my monitor to 1080p for the g
 
 And finaly, a Replace folder that clean those extra commands line parameter that i added so the emulator don't receive them.
 
+First Module : HidDeviceDetector
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/16de4bcf-2e6e-4967-b020-a7019ccc1a7e)
+
+For the lightgun i match any line that contains SidenLightgun on the HIDSharp list. It show actually two times because my sidengun also work in joystick mode, but since the Max match is 1, i only get one result.
+If i were to use two siden gun, i would use more precise match based on the guid path.
+
+For the Arcade stick, i match on XINPUT([0-9])<>ArcadeStick on the Xinput list
+For the wheel, i match on XINPUT([0-9])<>Wheel on the xinput list.
+
+With that set, i should receive extra parameters when my devices are plugged.
+
+
+
+
