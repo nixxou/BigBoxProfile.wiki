@@ -335,12 +335,33 @@ Set your monitor to the wanted resolution and save a new preset.
 **9th module : The PauseMenu**
 
 Ok, so that's the big one. To fully understand it you need to read the wiki page about the basics of PauseMenu.
+Here, i will only cover about what differ from the default.html.
+
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/8178c2fa-7220-4b37-a0dd-1e886c211880)
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/34585180-762b-4f32-94fd-0bee1102cd2b)
 
 The model2.html (to put alongside the default.html file inside the html folder) : 
 [model2.zip](https://github.com/nixxou/BigBoxProfile/files/13363386/model2.zip)
 
+So, i have two extra variables : 
+```
+name : {{gamepadimg}}
+source : Each Argument
+Regex : --havegamepadimg
+value : yes
+fallback : no
+```
 
-
+And 
+```
+name : {{serviceMode}}
+source : cmd line
+Regex : (.+)
+value : 
+Run, schtasks /run /i /tn "DS4TestMode",,Hide
+Send, {F2 down}
+Sleep, 50
+Send, {F2 up}
+fallback : 
+```
 
