@@ -243,3 +243,70 @@ for (int i = emulator._selectedModules.Count - 1; i >= 0; i--)
 ```
 So, if i added my code to the first ahkExecute module, the executeBefore will not receive the new arguments like --uselightgun because they will be added later on the ModifyReal function.
 
+To get the last element of the original command line, i use romTitle := OriginalArgs[OriginalArgs.Length()]
+I'm not sure why it work, should be romTitle := OriginalArgs[OriginalArgs.Length()-1], but i guess i have some kind of bug, no idea why.
+To give an exemple of what replace #includeargs : 
+
+```
+Array(items*) {
+	items.base := ArrayEx
+	return items
+}
+
+class ArrayEx
+{
+	join(sep := ",") {
+		for k, v in this {
+			out .= sep v
+		}
+		return SubStr(out, StrLen(sep)+1)
+	}
+}
+returnvalue := ""
+Args := []
+OriginalArgs := []
+
+Args := []
+OriginalArgs := []
+arg0=
+(
+I:\LaunchBox\Emulators\m2emulator\emulator_multicpu.exe
+)
+Args.Insert(0, arg0)
+arg1=
+(
+--havegamepadimg
+)
+Args.Insert(1, arg1)
+arg2=
+(
+--usegamepad
+)
+Args.Insert(2, arg2)
+arg3=
+(
+--drivegame
+)
+Args.Insert(3, arg3)
+arg4=
+(
+daytona
+)
+Args.Insert(4, arg4)
+
+originalarg0=
+(
+I:\LaunchBox\Emulators\m2emulator\emulator_multicpu.exe
+)
+OriginalArgs.Insert(0, originalarg0)
+originalarg1=
+(
+--drivegame
+)
+OriginalArgs.Insert(1, originalarg1)
+originalarg2=
+(
+daytona
+)
+OriginalArgs.Insert(2, originalarg2)
+```
