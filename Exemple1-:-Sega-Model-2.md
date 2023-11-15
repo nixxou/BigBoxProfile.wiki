@@ -365,3 +365,71 @@ Send, {F2 up}
 fallback : 
 ```
 
+The first one will replace {{gamepadimg}} in my html code by "yes" or "no" if i have a controller image to show up.
+The second one, {{serviceMode}}, will be replaced by the AHK code i need to switch to service mode, I change my controller layout with DS4Windows, and i send the key to enter in Service mode.
+
+To change my controller layout, i use a custom program, but you should be able to do it with DS4WindowsCmd.exe ( https://github.com/Ryochan7/DS4Windows/wiki/Command-line-options ) Since it needs admin rights and i'm runing in user mode, i use a preconfigured shreduled task to do the action without admins rights.
+So, i do something like DS4Windows.exe -command LoadProfile.1.TestMode
+In my test mode profile, i got the keyboard shortcut for Test and Service binded to L1 / L2 and Triangle restore my normal profile.
+That way i don't have to remember an extra shortcut or risk to accentaly trigger it. The only way to put my controller in TestMode Profile is to use the option inside the PauseMenu.
+
+As for the html code, let's see what differ from the default.hml : 
+
+```
+	<script id="gamepadimg" type="text/plain">{{gamepadimg}}</script>
+	<script id="serviceMode" type="text/plain">{{serviceMode}}</script>
+```
+To store the content of the two new variables
+
+```
+.floating-image-controller {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 30%;
+  height: 30%;
+  border: 2px solid #000;
+}
+```
+A css class for the controller image
+
+```
+	if(document.getElementById("gamepadimg").innerHTML == "yes"){
+		document.addEventListener('DOMContentLoaded', function() {
+		  var img = document.createElement('img');
+		  img.src = 'tmp/gamepad.jpg';
+		  img.classList.add('floating-image-controller');
+		  document.body.appendChild(img);
+		});
+	}
+```
+So, if i have the argument --havegamepadimg, {{gamepadimg}} will be replaced by yes in the document id gamepadimg. And it will show the image that was copied on the tmp folder by the first ahk module.
+
+```
+    var serviceModeAHK = document.getElementById("serviceMode").innerHTML;
+    if (serviceModeAHK != "") {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:execAhkAndClose("'+ b64EncodeUnicode(serviceModeAHK) + '");');
+      a.textContent = 'Service Mode';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }	
+	{
+	  var switchFs = "\n\nSleep, 100\nSend, {ScrollLock down}\nSleep, 50\nSend, {ScrollLock up}\n";
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('tabindex', '-1');
+      a.setAttribute('type', 'button');
+      a.setAttribute('href', 'javascript:execAhkAndClose("'+ b64EncodeUnicode(switchFs) + '");');
+      a.textContent = 'Toogle Reshade';
+      a.classList.add('button'); // Ajoute une classe au lien
+      li.appendChild(a);
+      submenu.appendChild(li);
+    }
+```
+
+Two extra menu options. ScrollLock is my key to toggle Reshade ON/OFF.
