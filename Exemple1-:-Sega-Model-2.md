@@ -314,12 +314,13 @@ OriginalArgs.Insert(2, originalarg2)
 Note : I use a custom build of the Siden software with the ability to load profile (so i can make per game or per emulator configuration files).
 [SindenLightgunWindowsSoftwareV2.05beta_moddedByNixx-0.3 (1).zip](https://github.com/nixxou/BigBoxProfile/files/13363189/SindenLightgunWindowsSoftwareV2.05beta_moddedByNixx-0.3.1.zip)
 
-**4,5,6,7th module : ChangeExe : **
+** 4,5,6,7th module : ChangeExe : **
 
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/3b907af0-1c8f-488f-8310-71428876484a)
 It's simple, it change the exe path according to command line arguments.
 
-**8th module : ChangeDisposition : **
+** 8th module : ChangeDisposition : **
+
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/c3d3b91f-3389-4b79-929f-5cef5def2e2f)
 
 When i'm not using my lightgun, i'm using the warped Polygon preconfigured pack, and for lightgun game, it needs to be set as 1080p to be accurate.
