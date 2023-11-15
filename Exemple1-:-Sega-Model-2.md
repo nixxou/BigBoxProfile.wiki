@@ -171,11 +171,11 @@ It wil also copy the gamepad image from the gamepad-img folder to %A_AppData%\Bi
 About the commented line here ```;Args[0] := NewPath```
 Initially i wanted to assign the new exe path from the ahk script, but the issue with that is that does not change the Working folder of the exe files, and this emulator needs to be called from his working folder, so i commented and use the changeExe module later.
 
-Third Module : Ahk Execute
+**Third Module : Ahk Execute**
+
 An other one, this time not to alter the command line, but to launch and kill third party tools.
 
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/5ebe109c-306f-4f61-96db-42b0edb36a28)
-
 
 Execute before code : 
 ```
@@ -216,4 +216,30 @@ Process, Close, Lightgun.exe
 Run,taskkill /im "emulator_multicpu.exe" /F,,Hide
 Run,taskkill /im "DemulShooter.exe" /F,,Hide
 ```
+
+There is a reason why i used another ahkExecute module instead of using the previous one to add those code : 
+The "Execute before" is executed before the "Modify command line (Real)".
+When BigboxModule launch a program, it go module by module and for each of them use ExecuteBefore and ModifyReal, and pass the modified arg to the next module. It work like that inside BBprofile code : 
+```
+foreach (var module in emulator._selectedModules)
+{
+	if (module.IsConfigured())
+	{
+		module.ExecuteBefore(Args);
+		Args = module.ModifyReal(Args);
+	}
+}
+
+Execute();
+
+for (int i = emulator._selectedModules.Count - 1; i >= 0; i--)
+{
+	var module = emulator._selectedModules[i];
+	if (module.IsConfigured())
+	{
+		module.ExecuteAfter(Args);
+	}
+}
+```
+So, if i added my code to the first ahkExecute module, the executeBefore will not receive the new arguments like --uselightgun because they will be added later on the ModifyReal function.
 
