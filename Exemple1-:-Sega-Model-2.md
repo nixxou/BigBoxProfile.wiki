@@ -83,6 +83,77 @@ For the wheel, i match on XINPUT([0-9])<>Wheel on the xinput list.
 
 With that set, i should receive extra parameters when my devices are plugged.
 
+Second Module : Execute AHK
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/d26df5d3-7847-48af-8791-623d9f50e597)
 
+Code : 
+```
+#includeargs
+romTitle := OriginalArgs[OriginalArgs.Length()]
+gungame := false
+drivegame := false
+wheelPlugged := false
+lightgunPlugged := false
+arcadestickPlugged := false
+
+
+for index, value in Args {
+    if (value == "--gungame"){
+        gungame := true
+    }
+    if (value == "--drivegame"){
+        drivegame := true
+    }
+    if InStr(value, "--wheel="){
+        wheelPlugged := true
+    }
+    if InStr(value, "--lightgun1"){
+        lightgunPlugged := true
+    }
+    if InStr(value, "--arcadestick="){
+        arcadestickPlugged := true
+    }
+}
+
+emulatorExtraPath := ""
+if(emulatorExtraPath == "" && gungame && lightgunPlugged){
+	emulatorExtraPath := "lightgun"
+	Args.InsertAt(1,"--uselightgun")
+}
+if(emulatorExtraPath == "" && drivegame && wheelPlugged){
+	emulatorExtraPath := "wheel"
+	Args.InsertAt(1,"--usewheel")
+}
+if(emulatorExtraPath == "" && arcadestickPlugged){
+	emulatorExtraPath := "arcade"
+	Args.InsertAt(1,"--usearcade")
+}
+if(emulatorExtraPath == ""){
+	emulatorExtraPath := "gamepad"
+	Args.InsertAt(1,"--usegamepad")
+}
+
+if(emulatorExtraPath == "gamepad" && gungame){
+	Args.InsertAt(1,"--force1080p")
+}
+
+
+ExePath := Args[0]
+SplitPath, ExePath, exeEmulator, dirEmulator
+NewPath = %dirEmulator%\%emulatorExtraPath%\%exeEmulator%
+NewDir = %dirEmulator%\%emulatorExtraPath%
+;Args[0] := NewPath
+
+GamepadImg = %NewDir%\gamepad-img\%romTitle%.jpg
+GamepadDest = %A_AppData%\BigBoxProfile\html\tmp\gamepad.jpg
+if (FileExist(GamepadDest)) {
+    FileDelete, %GamepadDest%
+    Sleep, 100
+}
+if (FileExist(GamepadImg)){
+	FileCopy, %GamepadImg%, %GamepadDest%, 1
+	Args.InsertAt(1,"--havegamepadimg")
+}
+```
 
 
