@@ -72,7 +72,7 @@ After that, a changeDisposition module that switch my monitor to 1080p for the g
 
 And finaly, a Replace folder that clean those extra commands line parameter that i added so the emulator don't receive them.
 
-First Module : HidDeviceDetector
+**First Module : HidDeviceDetector**
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/16de4bcf-2e6e-4967-b020-a7019ccc1a7e)
 
 For the lightgun i match any line that contains SidenLightgun on the HIDSharp list. It show actually two times because my sidengun also work in joystick mode, but since the Max match is 1, i only get one result.
@@ -83,7 +83,7 @@ For the wheel, i match on XINPUT([0-9])<>Wheel on the xinput list.
 
 With that set, i should receive extra parameters when my devices are plugged.
 
-Second Module : Execute AHK
+**Second Module : Execute AHK**
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/d26df5d3-7847-48af-8791-623d9f50e597)
 
 Code : 
@@ -156,4 +156,63 @@ if (FileExist(GamepadImg)){
 }
 ```
 
+#includeargs on top of an ahk script will include code related to command arguments.
+You can use two Arrays, Args and OriginalArgs.
+OriginalArgs is the original arguments list.
+Args is the arguments list modified by BigboxUtils
+
+Outside of that, the script should be easy to understand.
+If i have both --lightgun1=on and --gungame, it will add a parameter --uselightgun
+If i have both --wheel=on and --drivegame, it will add --usewheel
+If i have --arcadestick=on and none of the options above match, it will add --usearcade
+Otherwise, it will add --usegamepad
+It wil also copy the gamepad image from the gamepad-img folder to %A_AppData%\BigBoxProfile\html\tmp\gamepad.jpg
+
+About the commented line here ```;Args[0] := NewPath```
+Initially i wanted to assign the new exe path from the ahk script, but the issue with that is that does not change the Working folder of the exe files, and this emulator needs to be called from his working folder, so i commented and use the changeExe module later.
+
+Third Module : Ahk Execute
+An other one, this time not to alter the command line, but to launch and kill third party tools.
+
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/5ebe109c-306f-4f61-96db-42b0edb36a28)
+
+Execute before code : 
+```
+#includeargs
+romTitle := OriginalArgs[OriginalArgs.Length()]
+uselightgun := false
+usewheel := false
+usearcade := false
+usegamepad := false
+
+for index, value in Args {
+    if (value == "--uselightgun"){
+        uselightgun := true
+    }
+    if (value == "--usewheel"){
+        usewheel := true
+    }
+    if (value == "--usearcade"){
+        usearcade := true
+    }
+    if (value == "--usegamepad"){
+        usegamepad := true
+    }
+}
+
+if(uselightgun){
+    Run, I:\LaunchBox\Emulators\Lighgun\Siden\Lightgun.exe -action "load-config model2.Config", , Min
+    Sleep, 1000
+    Run, I:\LaunchBox\Emulators\Lighgun\DemulShooter\DemulShooter.exe -target=model2 -rom=%romTitle%, I:\LaunchBox\Emulators\Lighgun\DemulShooter
+    Sleep, 1000
+}
+```
+
+Execute after code : 
+```
+Process,Close,emulator_multicpu.exe
+Process, Close, Lightgun.exe
+Run,taskkill /im "emulator_multicpu.exe" /F,,Hide
+Run,taskkill /im "DemulShooter.exe" /F,,Hide
+```
 
