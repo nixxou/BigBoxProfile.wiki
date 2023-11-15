@@ -332,4 +332,15 @@ For that, you have to go here :
 
 Set your monitor to the wanted resolution and save a new preset.
 
+**9th module : The PauseMenu**
+
+Ok, so that's the big one. To fully understand it you need to read the wiki page about the basics of PauseMenu.
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/8178c2fa-7220-4b37-a0dd-1e886c211880)
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/34585180-762b-4f32-94fd-0bee1102cd2b)
+
+The model2.html (to put alongside the default.html file inside the html folder) : 
+[model2.zip](https://github.com/nixxou/BigBoxProfile/files/13363386/model2.zip)
+
+
+
 
