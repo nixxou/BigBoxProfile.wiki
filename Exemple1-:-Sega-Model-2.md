@@ -313,6 +313,7 @@ OriginalArgs.Insert(2, originalarg2)
 
 Note : I use a custom build of the Siden software with the ability to load profile (so i can make per game or per emulator configuration files).
 [SindenLightgunWindowsSoftwareV2.05beta_moddedByNixx-0.3 (1).zip](https://github.com/nixxou/BigBoxProfile/files/13363189/SindenLightgunWindowsSoftwareV2.05beta_moddedByNixx-0.3.1.zip)
+If you want to stick with the original program, an other way to do it is to simply have multiple copy of the program.
 
 ** 4,5,6,7th module : ChangeExe : **
 
