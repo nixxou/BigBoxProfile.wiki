@@ -433,3 +433,8 @@ So, if i have the argument --havegamepadimg, {{gamepadimg}} will be replaced by 
 ```
 
 Two extra menu options. ScrollLock is my key to toggle Reshade ON/OFF.
+
+**Last module : Replace**
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/a347eb00-fbab-470f-b394-25b700d7d9b3)
+
+You don't want the emulator to receive those extra command line you generated along the way, so i just remove them.
