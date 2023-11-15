@@ -3,7 +3,8 @@ This one is not too complicated and a good way to start.
 [![Watch the video](https://github.com/nixxou/BigBoxProfile/assets/45721836/79446045-7c00-4670-bd61-6869afc5e653)](https://youtu.be/RVfxLRKOn0Y)
 
 
-Expectations : 
+## Expectations : 
+
 I want to use differents configs depending on the devices plugged on usb (or wireless). Like my keys on gamepad are not totally the same than my wheel.
 I also want a dedicated config if i use my siden gun for the lightgun games and use demulshooter.
 
@@ -18,5 +19,25 @@ When i use my gamepad, i want to use this awesome preconfigured pack :
 https://forums.launchbox-app.com/files/file/3926-sega-model-2-emulator-everything-pre-configured-inc-controls-for-pc-controller-mouse-light-guns-test-menus-configured-analogue-inputs-calibrated-free-play-all-games-in-english-2-player-mouse-support-no-screen-flash/
 
 But if i use my arcade stick or my wheel (if they are connected/plugged on usb) i would like to use a different key config. For those two, i will still use the gamepad config as base since both are xinput, but i should be able to modify them.
+
+**How to configure : **
+
+Preparation : 
+
+DemulShooter is configured. https://github.com/argonlefou/DemulShooter/wiki/Model2
+
+For my Siden Lightgun, i use this custom build that allow profile, and i have one for model2 : 
+https://www.reddit.com/r/cade/comments/16z24o3/my_custom_build_of_the_siden_lightgun_driver_app/
+
+Inside emulator.ini, i edited the resolution.
+inside my m2emulator folder, i make 4 subfolder, each with a copy of the emulator : gamepad, lightgun, arcade, wheel
+I extracted the Warped Polygon pack on gamepad, arcade and wheel. Inside each subfolder, controller config images from the pack are extracted into a gamepad-img folder.
+
+My arcade stick and wheel are Xinput, so most of the controls works, but i have to make adjustement for some games. (like i don't have right joysticks on those controllers)
+The lightgun will use a totally different configurations.
+
+BigBoxProfile Setup : 
+
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/0100cb61-fc51-4374-bd94-a54f1859b6f5)
 
 
