@@ -41,7 +41,34 @@ Instead of editing game one by one in launchbox, i added a copy of my emulator n
 The NOUAC part of the name will be used by the disable UAC plugin to temporary disable UAC, because i need admin rights to launch DemulShooter.
 https://forums.launchbox-app.com/files/file/4445-disable-uac-plugin/
 
+For my lightgun config, i use this reshade shader to show the white borders : 
+[reshadelightgunbezel.zip](https://github.com/nixxou/BigBoxProfile/files/13361499/reshadelightgunbezel.zip)
+
 BigBoxProfile Setup : 
 
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/0600d7b6-2ac1-413d-b360-a94a48ff9a5f)
 This is the emulator configuration summary
+
+The first module HIDDeiceDetector will detect my devices and add some command line depending of the stuff i have.
+If my wheel is plugged, it will add --wheel=on, if my arcade stick is plugged, it will add --arcadestick=on, if my lightgun is plugged : --lightgun1=on
+
+The second module is an AHK script that modify the command running.
+If i have both --lightgun1=on and --gungame, it will add a parameter --uselightgun
+If i have both --wheel=on and --drivegame, it will add --usewheel
+If i have --arcadestick=on and none of the options above match, it will add --usearcade
+Otherwise, it will add --usegamepad
+It wil also copy the gamepad image from the gamepad-img folder to %A_AppData%\BigBoxProfile\html\tmp\gamepad.jpg
+
+The third module is ahk code that execute before and after the game.
+Before, if --uselightgun parameter is set, it start my Siden driver soft, and DemulShooter.
+After, it kill the emulator, siden soft and demulshooter process.
+
+Then i have 4 changeExe module, that will change path according to command line arguments.
+For exemple, call to  m2emulator\emulator_multicpu.exe will be redirected to m2emulator\lightgun\emulator_multicpu.exe if i have --uselightgun
+
+Next, i have the pause menu.
+
+After that, a changeDisposition module that switch my monitor to 1080p for the gamepad config of gungame
+
+And finaly, a Replace folder that clean those extra commands line parameter that i added so the emulator don't receive them.
+
