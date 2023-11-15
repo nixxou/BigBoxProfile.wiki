@@ -33,11 +33,15 @@ Inside emulator.ini, i edited the resolution.
 inside my m2emulator folder, i make 4 subfolder, each with a copy of the emulator : gamepad, lightgun, arcade, wheel
 I extracted the Warped Polygon pack on gamepad, arcade and wheel. Inside each subfolder, controller config images from the pack are extracted into a gamepad-img folder.
 
-My arcade stick and wheel are Xinput, so most of the controls works, but i have to make adjustement for some games. (like i don't have right joysticks on those controllers)
+My arcade stick and wheel are Xinput, so most of the controls works, but i have to make adjustment for some games. (like i don't have right joysticks on those controllers)
 The lightgun will use a totally different configurations.
+
+I use launchbox to play my games, so i directly modified lightgun games and added --gungame as extra parameters and drive games with --drivegame
+Instead of editing game one by one in launchbox, i added a copy of my emulator named Model2-lightgun-NOUAC
+The NOUAC part of the name will be used by the disable UAC plugin to temporary disable UAC, because i need admin rights to launch DemulShooter.
+https://forums.launchbox-app.com/files/file/4445-disable-uac-plugin/
 
 BigBoxProfile Setup : 
 
-![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/0100cb61-fc51-4374-bd94-a54f1859b6f5)
-
-
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/0600d7b6-2ac1-413d-b360-a94a48ff9a5f)
+This is the emulator configuration summary
