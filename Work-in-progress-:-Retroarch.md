@@ -12,8 +12,11 @@ My normal retroarch bigboxprofile look like this :
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/a71401a9-c508-4914-9136-e63cec67d406)
 
 Module 1 : Edit retroarch.cfg to force it to use my main monitor.
+
 Module 2 : Start DS4Windows for my controller.
+
 Module 3 : A rom selector inside archive, for cardridge based system, i keep all version of the game inside 7z and this give me a menu to choose the game to launch.
+
 Module 4 : An AHK code : 
 
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/dc9ed999-5050-4555-a1b7-cc5561342cdc)
@@ -105,6 +108,7 @@ And now My LG-Retroarch.exe :
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/e868a2cb-b38e-4c45-bbc7-04f85ba65192)
 
 Module 1 : Force monitor to main.
+
 Module 2 : Execute this ahk code : 
 
 ```
@@ -143,6 +147,7 @@ CreateSymbolicLink(Link, Target)
 So, it auto copy the Sinden Bezel to a Layer.png file. And i have a Reshade shader that will show it.
 
 Module 3 : Fix retroarch gun mouse ordering.
+
 Was thinking things a little too big when i designed this module with priority and stuff, now i just use it to assign the mouse index for Gun 1 and Gun 2. 
 ![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/120d4138-96fe-4b00-9162-8dec01dce940)
 
