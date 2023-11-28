@@ -106,3 +106,38 @@ CreateSymbolicLink(Link, Target)
 	return !ErrorLevel
 }
 ```
+
+3- Execute AHK
+
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/8c6bbeb5-77f3-4f01-8070-e2a9f81ef33b)
+
+Simple
+If i have a lightgun plugged and it's a gungame, run Siden software.
+On exit, kill the emulator and the sinden software.
+
+4- Change Exe
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/6394b572-32c5-45cf-a0a6-125d8234b350)
+
+5- Pause menu
+It's the same than model2, so go check here.
+The only thing to know, is that i had to disable fullscreen for it to work (but using the same resolution than my screen you get a borderless window anyway)
+
+6- Multiconfig replace
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/e275d75f-bc3f-47d4-87c3-4cc243aba968)
+Set default value for lightgun, because i can change this if i play swtrilogy.
+
+7- SupermodelFixSiden
+This module allow to reassign mouse index in the configuration file
+Here, it's a specific usecase for swtrilogy.
+On the config side, i added : 
+InputAnalogJoyX = "GUN1_XAXIS_INV"
+InputAnalogJoyY = "GUN1_YAXIS_INV"
+
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/3d952a84-e899-4b08-b083-38a754a3782b)
+
+8- SupermodelFixSiden
+The normal one for other games
+
+9- Replace
+I made sure to clear temporary arguments.
+![image](https://github.com/nixxou/BigBoxProfile/assets/45721836/f1766d91-8711-4cd5-bcb6-064c08da32e9)
