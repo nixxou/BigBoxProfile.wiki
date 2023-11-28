@@ -1,0 +1,1 @@
+This one is mostly based on my model 2 version, so read this configuration first, i will not go in details on things i already cover
